@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苏州包车 | 苏州旅游包车 | 苏州专车接送 - 高端定制包车服务</title>
+    <meta name="keywords" content="苏州包车 / 苏州旅游包车 / 苏州机场接送 / 苏州周庄包车 / 苏州定制游">
+    <meta name="description" content="专业苏州高端包车服务，提供苏州包车、专车接送、机场接送、市内包车、周边游等服务。明码标价、安全舒适、随走随停。">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'su-green': '#0d9488',
+                        'su-blue': '#1e40af',
+                        'su-dark': '#0f172a',
+                        'su-light': '#f0fdfa',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans SC', sans-serif; }
+        .font-serif { font-family: 'Noto Serif SC', serif; }
+        .glass {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(13, 148, 136, 0.75) 100%),
+                        url('https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=1920') center/cover;
+        }
+        .card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgba(13, 148, 136, 0.3); }
+        .btn-glow { box-shadow: 0 0 25px rgba(13, 148, 136, 0.5); transition: all 0.3s ease; }
+        .btn-glow:hover { box-shadow: 0 0 45px rgba(13, 148, 136, 0.8); transform: scale(1.03); }
+        .fade-in { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #0d9488, #1e40af); transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        .star-rating { color: #fbbf24; }
+        .route-card { background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(241, 253, 240, 0.9) 100%); }
+        .price-card { background: linear-gradient(135deg, #0d9488 0%, #1e40af 100%); }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        .pulse-dot { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .step-line::before { content: ''; position: absolute; top: 40px; left: calc(50% + 50px); width: calc(100% - 100px); height: 3px; background: linear-gradient(90deg, #0d9488, #1e40af); }
+        @media (max-width: 768px) { .step-line::before { display: none; } }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <nav class="fixed top-0 left-0 right-0 z-50 glass shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-su-green to-su-blue flex items-center justify-center shadow-lg">
+                        <i class="fas fa-car-side text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold text-su-dark">苏州包车游</span>
+                        <p class="text-xs text-slate-500">高端专车服务</p>
+                    </div>
+                </div>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-slate-700 hover:text-su-green font-medium">首页</a>
+                    <a href="#services" class="nav-link text-slate-700 hover:text-su-green font-medium">包车服务</a>
+                    <a href="#vehicles" class="nav-link text-slate-700 hover:text-su-green font-medium">车型展示</a>
+                    <a href="#routes" class="nav-link text-slate-700 hover:text-su-green font-medium">苏州路线</a>
+                    <a href="#pricing" class="nav-link text-slate-700 hover:text-su-green font-medium">价格说明</a>
+                    <a href="#process" class="nav-link text-slate-700 hover:text-su-green font-medium">定制流程</a>
+                    <a href="#reviews" class="nav-link text-slate-700 hover:text-su-green font-medium">客户评价</a>
+                    <a href="#contact" class="nav-link text-slate-700 hover:text-su-green font-medium">联系我们</a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="tel:18012361217" class="flex items-center text-su-green font-bold">
+                        <i class="fas fa-phone-alt mr-2"></i>18012361217
+                    </a>
+                    <a href="#contact" class="bg-gradient-to-r from-su-green to-su-blue text-white px-6 py-3 rounded-full btn-glow font-medium">
+                        立即预约包车
+                    </a>
+                </div>
+                <button id="mobileMenuBtn" class="lg:hidden text-slate-700 text-2xl"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="lg:hidden hidden bg-white border-t">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block py-2 text-slate-700">首页</a>
+                <a href="#services" class="block py-2 text-slate-700">包车服务</a>
+                <a href="#vehicles" class="block py-2 text-slate-700">车型展示</a>
+                <a href="#routes" class="block py-2 text-slate-700">苏州路线</a>
+                <a href="#pricing" class="block py-2 text-slate-700">价格说明</a>
+                <a href="#process" class="block py-2 text-slate-700">定制流程</a>
+                <a href="#reviews" class="block py-2 text-slate-700">客户评价</a>
+                <a href="#contact" class="block py-2 text-slate-700">联系我们</a>
+                <a href="tel:18012361217" class="block py-2 text-su-green font-bold"><i class="fas fa-phone-alt mr-2"></i>18012361217</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900/30"></div>
+        <div class="relative z-10 text-center text-white px-4 max-w-6xl mx-auto py-32">
+            <div class="floating mb-8">
+                <span class="inline-flex items-center bg-white/15 backdrop-blur-sm px-5 py-2 rounded-full text-sm border border-white/20">
+                    <span class="w-2 h-2 bg-green-400 rounded-full mr-2 pulse-dot"></span>
+                    专业苏州本地包车服务 · 8年行业经验
+                </span>
+            </div>
+            <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                苏州高端包车服务<br>私人定制江南之旅
+            </h1>
+            <p class="text-xl md:text-2xl text-white/90 mb-3">
+                专车接送 · 机场接送 · 市内包车 · 周边游
+            </p>
+            <p class="text-lg text-white/70 mb-8">
+                苏州 → 周庄 / 同里 / 拙政园全覆盖 · 明码标价 · 安全舒适 · 随走随停
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contact" class="bg-gradient-to-r from-su-green to-su-blue text-white px-10 py-4 rounded-full btn-glow font-bold text-lg inline-flex items-center justify-center">
+                    <i class="fas fa-calendar-check mr-2"></i>立即预约包车
+                </a>
+                <a href="#pricing" class="bg-white/15 backdrop-blur-sm border-2 border-white/40 text-white px-10 py-4 rounded-full hover:bg-white/25 transition font-bold text-lg inline-flex items-center justify-center">
+                    <i class="fas fa-tags mr-2"></i>查看车型价格
+                </a>    
+            </div>
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-xl p-5 text-white shadow-lg">
+                    <div class="text-3xl font-bold">5000+</div>
+                    <div class="text-white/80 text-sm mt-1">服务客户</div>
+                </div>
+                <div class="bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-xl p-5 text-white shadow-lg">
+                    <div class="text-3xl font-bold">98%</div>
+                    <div class="text-white/80 text-sm mt-1">好评率</div>
+                </div>
+                <div class="bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-xl p-5 text-white shadow-lg">
+                    <div class="text-3xl font-bold">30+</div>
+                    <div class="text-white/80 text-sm mt-1">专属车辆</div>
+                </div>
+                <div class="bg-gradient-to-br from-emerald-700 to-emerald-900 rounded-xl p-5 text-white shadow-lg">
+                    <div class="text-3xl font-bold">8年</div>
+                    <div class="text-white/80 text-sm mt-1">行业深耕</div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/60 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-su-green font-semibold tracking-wider uppercase text-sm">核心服务</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-slate-800 mt-3 mb-4">包车服务类型</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-lg">多种包车方案，灵活选择，满足您的不同出行需求</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass rounded-2xl p-8 card-hover fade-in border border-slate-100">
+                    <div class="flex items-center mb-5">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center mr-4 shadow-lg">
+                            <i class="fas fa-city text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">苏州市内半日包车</h3>
+                            <span class="text-su-green text-sm font-medium">4小时/市内</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4"><i class="fas fa-users text-su-green mr-2"></i>适合人群：闺蜜出行、情侣约会、短途商务</p>
+                    <div class="space-y-2 mb-5 bg-slate-50 p-4 rounded-xl">
+                        <p class="text-slate-700 text-sm"><i class="fas fa-check-circle text-su-green mr-2"></i>行程亮点：2-3个景点灵活安排</p>
+                        <p class="text-slate-700 text-sm"><i class="fas fa-check-circle text-su-green mr-2"></i>用车建议：5座轿车</p>
+                    </div>
+                    <p class="text-su-green font-bold text-xl">¥300 起</p>
+                </div>
+
+                <div class="glass rounded-2xl p-8 card-hover fade-in border border-slate-100">
+                    <div class="flex items-center mb-5">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mr-4 shadow-lg">
+                            <i class="fas fa-map-marked-alt text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">苏州市内一日包车</h3>
+                            <span class="text-su-green text-sm font-medium">8小时/市内</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4"><i class="fas fa-users text-su-green mr-2"></i>适合人群：家庭出游、朋友结伴、深度游览</p>
+                    <div class="space-y-2 mb-5 bg-slate-50 p-4 rounded-xl">
+                        <p class="text-slate-700 text-sm"><i class="fas fa-check-circle text-su-green mr-2"></i>行程亮点：园林/古镇/古街全覆盖</p>
+                        <p class="text-slate-700 text-sm"><i class="fas fa-check-circle text-su-green mr-2"></i>用车建议：5座或7座车型</p>
+                    </div>
+                    <p class="text-su-green font-bold text-xl">¥500 起</p>
+                </div>
+
+                <div class="glass rounded-2xl p-8 card-hover fade-in border border-slate-100">
+                    <div class="flex items-center mb-5">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center mr-4 shadow-lg">
+                            <i class="fas fa-water text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">苏州 → 周庄/同里</h3>
+                            <span class="text-su-green text-sm font-medium">往返接送</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4"><i class="fas fa-users text-su-green mr-2"></i>适合人群：古镇爱好者、摄影采风、深度游</p>
+                    <div class="space-y-2 mb-5 bg-slate-50 p-4 rounded-xl">
+                        <p class="text-slate-700 text-sm"><i class="fas fa-check-circle text-su-green mr-2"></i>行程亮点：中国第一水乡全景深度游</p>
+                        <p class="text-slate-700 text-sm"><i class="fas fa-check-circle text-su-green mr-2"></i>用车建议：7座商务车</p>
+                    </div>
+                    <p class="text-su-green font-bold text-xl">¥600 起</p>
+                </div>
+
+                <div class="glass rounded-2xl p-8 card-hover fade-in border border-slate-100">
+                    <div class="flex items-center mb-5">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mr-4 shadow-lg">
+                            <i class="fas fa-plane-arrival text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">机场接送</h3>
+                            <span class="text-su-green text-sm font-medium">浦东/虹桥/硕放</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4"><i class="fas fa-users text-su-green mr-2"></i>适合人群：商务旅客、送接亲友、旅行团队</p>
+                    <div class="space-y-2 mb-5 bg-slate-50 p-4 rounded-xl">
+                        <p class="text-slate-700 text-sm"><i class="fas fa-check-circle text-su-green mr-2"></i>行程亮点：准时准点、举牌接机</p>
+                        <p class="text-slate-700 text-sm"><i class="fas fa-check-circle text-su-green mr-2"></i>用车建议：5座或7座舒适车型</p>
+                    </div>
+                    <p class="text-su-green font-bold text-xl">¥380 起</p>
+                </div>
+
+                <div class="glass rounded-2xl p-8 card-hover fade-in border border-slate-100">
+                    <div class="flex items-center mb-5">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mr-4 shadow-lg">
+                            <i class="fas fa-briefcase text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">商务包车接待</h3>
+                            <span class="text-su-green text-sm font-medium">高端定制</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4"><i class="fas fa-users text-su-green mr-2"></i>适合人群：企业客户、贵宾接待、会议活动</p>
+                    <div class="space-y-2 mb-5 bg-slate-50 p-4 rounded-xl">
+                        <p class="text-slate-700 text-sm"><i class="fas fa-check-circle text-su-green mr-2"></i>行程亮点：高端车型、专业司机、准时守约</p>
+                        <p class="text-slate-700 text-sm"><i class="fas fa-check-circle text-su-green mr-2"></i>用车建议：奔驰/奥迪/埃尔法</p>
+                    </div>
+                    <p class="text-su-green font-bold text-xl">¥800 起</p>
+                </div>
+
+                <div class="glass rounded-2xl p-8 card-hover fade-in border border-slate-100">
+                    <div class="flex items-center mb-5">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center mr-4 shadow-lg">
+                            <i class="fas fa-house-user text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">家庭旅游包车</h3>
+                            <span class="text-su-green text-sm font-medium">亲子/全家</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4"><i class="fas fa-users text-su-green mr-2"></i>适合人群：带老人小孩家庭、多代同堂出游</p>
+                    <div class="space-y-2 mb-5 bg-slate-50 p-4 rounded-xl">
+                        <p class="text-slate-700 text-sm"><i class="fas fa-check-circle text-su-green mr-2"></i>行程亮点：安全座椅、行程灵活、轻松自在</p>
+                        <p class="text-slate-700 text-sm"><i class="fas fa-check-circle text-su-green mr-2"></i>用车建议：7座/9座大空间车型</p>
+                    </div>
+                    <p class="text-su-green font-bold text-xl">¥550 起</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vehicles" class="py-24 bg-gradient-to-br from-slate-50 to-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-su-green font-semibold tracking-wider uppercase text-sm">车型展示</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-slate-800 mt-3 mb-4">舒适座驾 · 安心出行</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-lg">多种车型选择，满足不同人数和场景需求</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div class="glass rounded-2xl overflow-hidden card-hover fade-in">
+                    <div class="h-44 bg-gradient-to-br from-slate-300 to-slate-500 flex items-center justify-center relative">
+                        <i class="fas fa-car text-white text-5xl opacity-60"></i>
+                        <span class="absolute top-3 right-3 bg-su-green text-white text-xs px-2 py-1 rounded-full">经济</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">5座经济轿车</h3>
+                        <div class="flex items-center text-sm text-slate-600 mb-2"><i class="fas fa-user mr-2 text-su-green"></i>适合1-4人</div>
+                        <div class="flex items-center text-sm text-slate-600 mb-2"><i class="fas fa-road mr-2 text-su-green"></i>市内通勤、短途</div>
+                        <p class="text-slate-500 text-xs mt-2">灵活便捷，油耗低，适合预算有限的用户群体</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl overflow-hidden card-hover fade-in">
+                    <div class="h-44 bg-gradient-to-br from-su-blue to-indigo-700 flex items-center justify-center relative">
+                        <i class="fas fa-car text-white text-5xl opacity-60"></i>
+                        <span class="absolute top-3 right-3 bg-amber-500 text-white text-xs px-2 py-1 rounded-full">高端</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">5座商务轿车</h3>
+                        <div class="flex items-center text-sm text-slate-600 mb-2"><i class="fas fa-user mr-2 text-su-green"></i>适合1-4人</div>
+                        <div class="flex items-center text-sm text-slate-600 mb-2"><i class="fas fa-briefcase mr-2 text-su-green"></i>商务接待</div>
+                        <p class="text-slate-500 text-xs mt-2">奔驰/奥迪/红旗，舒适豪华，适合商务接待</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl overflow-hidden card-hover fade-in">
+                    <div class="h-44 bg-gradient-to-br from-su-green to-teal-600 flex items-center justify-center relative">
+                        <i class="fas fa-shuttle-van text-white text-5xl opacity-60"></i>
+                        <span class="absolute top-3 right-3 bg-su-green text-white text-xs px-2 py-1 rounded-full">热门</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">7座商务车</h3>
+                        <div class="flex items-center text-sm text-slate-600 mb-2"><i class="fas fa-user mr-2 text-su-green"></i>适合4-6人</div>
+                        <div class="flex items-center text-sm text-slate-600 mb-2"><i class="fas fa-home mr-2 text-su-green"></i>家庭出游</div>
+                        <p class="text-slate-500 text-xs mt-2">GL8/奥德赛级别，空间宽敞，座椅舒适</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl overflow-hidden card-hover fade-in">
+                    <div class="h-44 bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center relative">
+                        <i class="fas fa-van-shuttle text-white text-5xl opacity-60"></i>
+                        <span class="absolute top-3 right-3 bg-purple-600 text-white text-xs px-2 py-1 rounded-full">推荐</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">9座商务车</h3>
+                        <div class="flex items-center text-sm text-slate-600 mb-2"><i class="fas fa-user mr-2 text-su-green"></i>适合6-8人</div>
+                        <div class="flex items-center text-sm text-slate-600 mb-2"><i class="fas fa-users mr-2 text-su-green"></i>小团出游</div>
+                        <p class="text-slate-500 text-xs mt-2">座位宽敞，行李多，家庭旅行首选</p>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl overflow-hidden card-hover fade-in">
+                    <div class="h-44 bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center relative">
+                        <i class="fas fa-bus text-white text-5xl opacity-60"></i>
+                        <span class="absolute top-3 right-3 bg-orange-600 text-white text-xs px-2 py-1 rounded-full">团队</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">中巴/大巴</h3>
+                        <div class="flex items-center text-sm text-slate-600 mb-2"><i class="fas fa-user mr-2 text-su-green"></i>适合10-50人</div>
+                        <div class="flex items-center text-sm text-slate-600 mb-2"><i class="fas fa-building mr-2 text-su-green"></i>团队出行</div>
+                        <p class="text-slate-500 text-xs mt-2">载人多，统一行动，企业团建首选</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="routes" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-su-green font-semibold tracking-wider uppercase text-sm">热门路线</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-slate-800 mt-3 mb-4">苏州经典包车路线</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-lg">精心规划路线，带您领略江南水乡的独特魅力</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="route-card rounded-2xl overflow-hidden card-hover fade-in shadow-lg border border-slate-100">
+                    <div class="h-52 bg-[url('https://res.klook.com/image/upload/w_750,h_469,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/lzoigr8aekf7f2bzwd3q.jpg')] bg-cover bg-center flex items-center justify-center relative">
+                        <i class="fas fa-leaf text-white text-6xl opacity-40"></i>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-slate-800">
+                            <i class="fas fa-clock mr-1"></i>1日游
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">苏州园林一日游</h3>
+                        <p class="text-slate-500 text-sm mb-4">拙政园 → 留园 → 平江路</p>
+                        <div class="space-y-2 mb-5">
+                            <p class="text-slate-700 text-sm"><i class="fas fa-star text-amber-400 mr-2"></i>行程亮点：世界文化遗产园林深度游览</p>
+                            <p class="text-slate-700 text-sm"><i class="fas fa-thumbs-up text-su-green mr-2"></i>推荐理由：最经典的苏州园林组合</p>
+                            <p class="text-slate-700 text-sm"><i class="fas fa-users text-su-green mr-2"></i>适合人群：首次来苏州游客、园林爱好者</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                            <span class="text-su-green font-bold text-lg">¥688/人</span>
+                            <a href="#contact" class="bg-gradient-to-r from-su-green to-su-blue text-white px-5 py-2 rounded-full text-sm font-medium hover:opacity-90 transition">
+                                立即预约
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-card rounded-2xl overflow-hidden card-hover fade-in shadow-lg border border-slate-100">
+                    <div class="h-52 bg-[url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl3EfP9pY1t-CZPzxSvNMucKiMlZfPlcdDSw&s')] bg-cover bg-center flex items-center justify-center relative">
+                        <i class="fas fa-water text-white text-6xl opacity-40"></i>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-slate-800">
+                            <i class="fas fa-clock mr-1"></i>1日游
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">苏州古镇游</h3>
+                        <p class="text-slate-500 text-sm mb-4">周庄 / 同里 / 锦溪 任选</p>
+                        <div class="space-y-2 mb-5">
+                            <p class="text-slate-700 text-sm"><i class="fas fa-star text-amber-400 mr-2"></i>行程亮点：中国第一水乡全景深度游</p>
+                            <p class="text-slate-700 text-sm"><i class="fas fa-thumbs-up text-su-green mr-2"></i>推荐理由：原生态江南水乡风貌</p>
+                            <p class="text-slate-700 text-sm"><i class="fas fa-users text-su-green mr-2"></i>适合人群：古镇爱好者、摄影爱好者</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                            <span class="text-su-green font-bold text-lg">¥588/人</span>
+                            <a href="#contact" class="bg-gradient-to-r from-su-green to-su-blue text-white px-5 py-2 rounded-full text-sm font-medium hover:opacity-90 transition">
+                                立即预约
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-card rounded-2xl overflow-hidden card-hover fade-in shadow-lg border border-slate-100">
+                    <div class="h-52 bg-[url('https://image.cdn-eztravel.com.tw/TLW9aWHnyCydWUxBAT_uxKkJ_cLJ8KCoWkxt1DVmx3Q/g:ce/aHR0cHM6Ly92YWNhdGlvbi5jZG4tZXp0cmF2ZWwuY29tLnR3L3BvaS9DTi9TWlYvSmluamlMYWtlL3NodXR0ZXJzdG9ja180NjY0NTYwNDMuanBn.jpg')] bg-cover bg-center flex items-center justify-center relative">
+                        <i class="fas fa-moon text-white text-6xl opacity-40"></i>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-slate-800">
+                            <i class="fas fa-clock mr-1"></i>夜游
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">苏州金鸡湖夜景游</h3>
+                        <p class="text-slate-500 text-sm mb-4">金鸡湖 → 东方之门 → 圆融时代广场</p>
+                        <div class="space-y-2 mb-5">
+                            <p class="text-slate-700 text-sm"><i class="fas fa-star text-amber-400 mr-2"></i>行程亮点：现代苏州璀璨夜景</p>
+                            <p class="text-slate-700 text-sm"><i class="fas fa-thumbs-up text-su-green mr-2"></i>推荐理由：感受苏州古今魅力</p>
+                            <p class="text-slate-700 text-sm"><i class="fas fa-users text-su-green mr-2"></i>适合人群：情侣约会、朋友聚会</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                            <span class="text-su-green font-bold text-lg">¥388/人</span>
+                            <a href="#contact" class="bg-gradient-to-r from-su-green to-su-blue text-white px-5 py-2 rounded-full text-sm font-medium hover:opacity-90 transition">
+                                立即预约
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-card rounded-2xl overflow-hidden card-hover fade-in shadow-lg border border-slate-100">
+                    <div class="h-52 bg-[url('https://www.settour.com.tw/ss_img/poi/20200820/7c498be6-b9c3-4a36-b7c1-0e42e8dd8e05.jpg')] bg-cover bg-center flex items-center justify-center relative">
+                        <i class="fas fa-landmark text-white text-6xl opacity-40"></i>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-slate-800">
+                            <i class="fas fa-clock mr-1"></i>2日游
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">苏州深度2日游</h3>
+                        <p class="text-slate-500 text-sm mb-4">园林 + 古镇 + 古街全覆盖</p>
+                        <div class="space-y-2 mb-5">
+                            <p class="text-slate-700 text-sm"><i class="fas fa-star text-amber-400 mr-2"></i>行程亮点：经典景点一网打尽</p>
+                            <p class="text-slate-700 text-sm"><i class="fas fa-thumbs-up text-su-green mr-2"></i>推荐理由：深度体验苏州文化</p>
+                            <p class="text-slate-700 text-sm"><i class="fas fa-users text-su-green mr-2"></i>适合人群：休闲度假、时间充裕游客</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                            <span class="text-su-green font-bold text-lg">¥1288/人</span>
+                            <a href="#contact" class="bg-gradient-to-r from-su-green to-su-blue text-white px-5 py-2 rounded-full text-sm font-medium hover:opacity-90 transition">
+                                立即预约
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-card rounded-2xl overflow-hidden card-hover fade-in shadow-lg border border-slate-100">
+                    <div class="h-52 bg-[url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS-ZsDbgkmxKTlt-TuRlwFtfd3T1D_c1uYsA&s')] bg-cover bg-center flex items-center justify-center relative">
+                        <i class="fas fa-utensils text-white text-6xl opacity-40"></i>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-slate-800">
+                            <i class="fas fa-clock mr-1"></i>半日游
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">苏州美食包车路线</h3>
+                        <p class="text-slate-500 text-sm mb-4">观前街 → 松鹤楼 → 平江路美食</p>
+                        <div class="space-y-2 mb-5">
+                            <p class="text-slate-700 text-sm"><i class="fas fa-star text-amber-400 mr-2"></i>行程亮点：苏州地道美食探索</p>
+                            <p class="text-slate-700 text-sm"><i class="fas fa-thumbs-up text-su-green mr-2"></i>推荐理由：吃遍苏州老字号</p>
+                            <p class="text-slate-700 text-sm"><i class="fas fa-users text-su-green mr-2"></i>适合人群：美食爱好者、亲子家庭</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                            <span class="text-su-green font-bold text-lg">¥288/人</span>
+                            <a href="#contact" class="bg-gradient-to-r from-su-green to-su-blue text-white px-5 py-2 rounded-full text-sm font-medium hover:opacity-90 transition">
+                                立即预约
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-card rounded-2xl overflow-hidden card-hover fade-in shadow-lg border border-slate-100">
+                    <div class="h-52 bg-[url('https://newticket.szmuseum.com/file/40ed1fe187254cf0978417686b9e13a4/ACT/UEDITOR/ACTIVITY/20241129/88eb6710408740588cf88fa20985ab85.png')] bg-cover bg-center flex items-center justify-center relative">
+                        <i class="fas fa-mountain text-white text-6xl opacity-40"></i>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-slate-800">
+                            <i class="fas fa-clock mr-1"></i>3日游
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">苏州深度3日文化游</h3>
+                        <p class="text-slate-500 text-sm mb-4">园林/古镇/博物馆/非遗全覆盖</p>
+                        <div class="space-y-2 mb-5">
+                            <p class="text-slate-700 text-sm"><i class="fas fa-star text-amber-400 mr-2"></i>行程亮点：全方位了解苏州文化</p>
+                            <p class="text-slate-700 text-sm"><i class="fas fa-thumbs-up text-su-green mr-2"></i>推荐理由：最全面的苏州之旅</p>
+                            <p class="text-slate-700 text-sm"><i class="fas fa-users text-su-green mr-2"></i>适合人群：文化爱好者、深度游玩家</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                            <span class="text-su-green font-bold text-lg">¥1688/人</span>
+                            <a href="#contact" class="bg-gradient-to-r from-su-green to-su-blue text-white px-5 py-2 rounded-full text-sm font-medium hover:opacity-90 transition">
+                                立即预约
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-24 bg-gradient-to-br from-su-dark via-slate-800 to-su-blue text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-white/70 font-semibold tracking-wider uppercase text-sm">透明价格</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mt-3 mb-4">价格说明</h2>
+                <p class="text-white/70 max-w-2xl mx-auto text-lg">明码标价，绝无隐形消费，让您的每一分钱都花得明白</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 card-hover fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-su-green/30 flex items-center justify-center mr-3">
+                            <i class="fas fa-car text-su-green text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">5座经济轿车</h3>
+                            <span class="text-white/60 text-sm">1-4人</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between"><span class="text-white/70">市内半日</span><span class="font-bold">¥300</span></div>
+                        <div class="flex justify-between"><span class="text-white/70">市内一日</span><span class="font-bold">¥500</span></div>
+                        <div class="flex justify-between"><span class="text-white/70">周边古镇</span><span class="font-bold">¥600</span></div>
+                        <div class="flex justify-between"><span class="text-white/70">机场接送</span><span class="font-bold">¥380</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 card-hover fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-su-blue/30 flex items-center justify-center mr-3">
+                            <i class="fas fa-car-side text-su-blue text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">5座商务轿车</h3>
+                            <span class="text-white/60 text-sm">1-4人</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between"><span class="text-white/70">市内半日</span><span class="font-bold">¥450</span></div>
+                        <div class="flex justify-between"><span class="text-white/70">市内一日</span><span class="font-bold">¥700</span></div>
+                        <div class="flex justify-between"><span class="text-white/70">周边古镇</span><span class="font-bold">¥850</span></div>
+                        <div class="flex justify-between"><span class="text-white/70">机场接送</span><span class="font-bold">¥500</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 card-hover fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-green-500/30 flex items-center justify-center mr-3">
+                            <i class="fas fa-shuttle-van text-green-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">7座商务车</h3>
+                            <span class="text-white/60 text-sm">4-6人</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between"><span class="text-white/70">市内半日</span><span class="font-bold">¥500</span></div>
+                        <div class="flex justify-between"><span class="text-white/70">市内一日</span><span class="font-bold">¥800</span></div>
+                        <div class="flex justify-between"><span class="text-white/70">周边古镇</span><span class="font-bold">¥950</span></div>
+                        <div class="flex justify-between"><span class="text-white/70">机场接送</span><span class="font-bold">¥600</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 card-hover fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/30 flex items-center justify-center mr-3">
+                            <i class="fas fa-van-shuttle text-amber-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">9座商务车</h3>
+                            <span class="text-white/60 text-sm">6-8人</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between"><span class="text-white/70">市内半日</span><span class="font-bold">¥650</span></div>
+                        <div class="flex justify-between"><span class="text-white/70">市内一日</span><span class="font-bold">¥1000</span></div>
+                        <div class="flex justify-between"><span class="text-white/70">周边古镇</span><span class="font-bold">¥1200</span></div>
+                        <div class="flex justify-between"><span class="text-white/70">机场接送</span><span class="font-bold">¥800</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 fade-in">
+                <div class="flex flex-wrap justify-center gap-8 text-center">
+                    <div><i class="fas fa-check-circle text-su-green text-xl mb-2"></i><p class="text-white/90 font-medium">价格透明</p><p class="text-white/60 text-sm">提前告知所有费用</p></div>
+                    <div><i class="fas fa-shield-alt text-su-green text-xl mb-2"></i><p class="text-white/90 font-medium">正规运营</p><p class="text-white/60 text-sm">全额保险，安全保障</p></div>
+                    <div><i class="fas fa-clock text-su-green text-xl mb-2"></i><p class="text-white/90 font-medium">超时优惠</p><p class="text-white/60 text-sm">超时费用按80元/小时计</p></div>
+                    <div><i class="fas fa-hand-holding-usd text-su-green text-xl mb-2"></i><p class="text-white/90 font-medium">先乘后付</p><p class="text-white/60 text-sm">服务结束后付款</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-su-green font-semibold tracking-wider uppercase text-sm">简单四步</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-slate-800 mt-3 mb-4">定制您的专属行程</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-lg">轻松几步，即可开启您的苏州之旅</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center relative fade-in">
+                    <div class="step-line">
+                        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-su-green to-su-blue flex items-center justify-center mb-6 shadow-xl relative">
+                            <i class="fas fa-file-alt text-white text-3xl"></i>
+                            <span class="absolute -top-2 -right-2 w-8 h-8 bg-su-green rounded-full flex items-center justify-center text-white font-bold text-sm">1</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">提交需求</h3>
+                    <p class="text-slate-600">告知时间、人数<br>行程偏好</p>
+                </div>
+                <div class="text-center relative fade-in">
+                    <div class="step-line">
+                        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-su-green to-su-blue flex items-center justify-center mb-6 shadow-xl relative">
+                            <i class="fas fa-comments text-white text-3xl"></i>
+                            <span class="absolute -top-2 -right-2 w-8 h-8 bg-su-green rounded-full flex items-center justify-center text-white font-bold text-sm">2</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">客服报价</h3>
+                    <p class="text-slate-600">专属客服沟通<br>获取精准报价</p>
+                </div>
+                <div class="text-center relative fade-in">
+                    <div class="step-line">
+                        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-su-green to-su-blue flex items-center justify-center mb-6 shadow-xl relative">
+                            <i class="fas fa-check-double text-white text-3xl"></i>
+                            <span class="absolute -top-2 -right-2 w-8 h-8 bg-su-green rounded-full flex items-center justify-center text-white font-bold text-sm">3</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">确认订单</h3>
+                    <p class="text-slate-600">核对行程细节<br>签订服务协议</p>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-su-green to-su-blue flex items-center justify-center mb-6 shadow-xl relative">
+                        <i class="fas fa-car-side text-white text-3xl"></i>
+                        <span class="absolute -top-2 -right-2 w-8 h-8 bg-su-green rounded-full flex items-center justify-center text-white font-bold text-sm">4</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">专车出发</h3>
+                    <p class="text-slate-600">准时接送<br>安心出游</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="py-24 bg-gradient-to-br from-slate-50 to-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-su-green font-semibold tracking-wider uppercase text-sm">真实评价</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-slate-800 mt-3 mb-4">客户好评如潮</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-lg">来自全国各地游客的真实反馈</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass rounded-2xl p-6 card-hover fade-in">
+                    <div class="star-rating mb-3 text-lg"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-slate-700 mb-4 text-sm leading-relaxed">"带爸妈来苏州玩，包了张师傅的车，服务超级好！张师傅对各个景点都很熟悉，还给我们讲了很多历史典故，爸妈玩得很开心！"</p>
+                    <div class="flex items-center pt-3 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center mr-3"><span class="text-white font-bold text-sm">北</span></div>
+                        <div><p class="font-medium text-slate-800 text-sm">北京王女士</p><p class="text-slate-500 text-xs">家庭游客 · 2024.03</p></div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 card-hover fade-in">
+                    <div class="star-rating mb-3 text-lg"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-slate-700 mb-4 text-sm leading-relaxed">"从浦东机场接机，司机准时到达，车内干净舒适。一路直接送到酒店，非常方便！强烈推荐来苏州旅游选择他们的包车服务！"</p>
+                    <div class="flex items-center pt-3 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center mr-3"><span class="text-white font-bold text-sm">上</span></div>
+                        <div><p class="font-medium text-slate-800 text-sm">上海李先生</p><p class="text-slate-500 text-xs">外地游客 · 2024.02</p></div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 card-hover fade-in">
+                    <div class="star-rating mb-3 text-lg"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-slate-700 mb-4 text-sm leading-relaxed">"公司接待客户用的商务包车，埃尔法车型，司机很专业，车内整洁干净。客户对服务非常满意，以后有需要还会继续合作！"</p>
+                    <div class="flex items-center pt-3 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center mr-3"><span class="text-white font-bold text-sm">企</span></div>
+                        <div><p class="font-medium text-slate-800 text-sm">深圳某企业</p><p class="text-slate-500 text-xs">商务客户 · 2024.01</p></div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 card-hover fade-in">
+                    <div class="star-rating mb-3 text-lg"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-slate-700 mb-4 text-sm leading-relaxed">"作为一个摄影爱好者，苏州的每个角落都想拍。王师傅带我去了很多隐藏机位，日出日落最佳时间都安排得妥妥的，片子拍得太满意了！"</p>
+                    <div class="flex items-center pt-3 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center mr-3"><span class="text-white font-bold text-sm">摄</span></div>
+                        <div><p class="font-medium text-slate-800 text-sm">广州摄影师小陈</p><p class="text-slate-500 text-xs">摄影爱好者 · 2024.02</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-gradient-to-br from-su-dark via-slate-800 to-su-blue text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5"><div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-white/70 font-semibold tracking-wider uppercase text-sm">联系我们</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mt-3 mb-4">开启您的苏州之旅</h2>
+                <p class="text-white/70 max-w-2xl mx-auto text-lg">专业客服在线，随时为您服务</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 mb-6 border border-white/20">
+                        <h3 class="text-2xl font-bold mb-6">联系方式</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-14 h-14 rounded-xl bg-su-green/30 flex items-center justify-center mr-4"><i class="fas fa-phone-alt text-su-green text-xl"></i></div>
+                                <div><p class="text-white/60 text-sm">电话咨询</p><a href="tel:18012361217" class="text-2xl font-bold hover:text-su-green transition">18012361217</a><p class="text-white/60 text-xs mt-1">24小时在线</p></div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-14 h-14 rounded-xl bg-green-500/30 flex items-center justify-center mr-4"><i class="fab fa-weixin text-green-400 text-xl"></i></div>
+                                <div><p class="text-white/60 text-sm">微信客服</p><p class="text-2xl font-bold">lanqingtrip</p><p class="text-white/60 text-xs mt-1">添加好友咨询</p></div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-14 h-14 rounded-xl bg-blue-500/30 flex items-center justify-center mr-4"><i class="fas fa-envelope text-blue-400 text-xl"></i></div>
+                                <div><p class="text-white/60 text-sm">邮箱</p><p class="text-2xl font-bold">lanqingtrip.com</p><p class="text-white/60 text-xs mt-1">商务合作</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                        <h3 class="text-xl font-bold mb-4">服务区域</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex items-center"><i class="fas fa-map-marker-alt text-su-green mr-2"></i><span class="text-white/80">苏州市区</span></div>
+                            <div class="flex items-center"><i class="fas fa-map-marker-alt text-su-green mr-2"></i><span class="text-white/80">苏州工业园区</span></div>
+                            <div class="flex items-center"><i class="fas fa-map-marker-alt text-su-green mr-2"></i><span class="text-white/80">苏州高新区</span></div>
+                            <div class="flex items-center"><i class="fas fa-map-marker-alt text-su-green mr-2"></i><span class="text-white/80">吴中区</span></div>
+                            <div class="flex items-center"><i class="fas fa-map-marker-alt text-su-green mr-2"></i><span class="text-white/80">周庄古镇</span></div>
+                            <div class="flex items-center"><i class="fas fa-map-marker-alt text-su-green mr-2"></i><span class="text-white/80">同里古镇</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                        <h3 class="text-2xl font-bold mb-6 text-white">在线预约表单</h3>
+                        <form id="bookingForm" class="space-y-5">
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div><label class="block text-white/80 text-sm font-medium mb-2">您的姓名 *</label><input type="text" name="name" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 focus:border-su-green focus:outline-none transition" placeholder="请输入姓名"></div>
+                                <div><label class="block text-white/80 text-sm font-medium mb-2">联系电话 *</label><input type="tel" name="phone" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 focus:border-su-green focus:outline-none transition" placeholder="请输入电话"></div>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div><label class="block text-white/80 text-sm font-medium mb-2">出行日期</label><input type="date" name="date" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white focus:border-su-green focus:outline-none transition"></div>
+                                <div><label class="block text-white/80 text-sm font-medium mb-2">人数</label><select name="people" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white focus:border-su-green focus:outline-none transition"><option value="1-4" class="text-slate-800">1-4人</option><option value="5-8" class="text-slate-800">5-8人</option><option value="9-15" class="text-slate-800">9-15人</option><option value="16+" class="text-slate-800">16人以上</option></select></div>
+                            </div>
+                            <div><label class="block text-white/80 text-sm font-medium mb-2">车型选择</label><select name="vehicle" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white focus:border-su-green focus:outline-none transition"><option value="5座经济" class="text-slate-800">5座经济轿车</option><option value="5座商务" class="text-slate-800">5座商务轿车</option><option value="7座" class="text-slate-800">7座商务车</option><option value="9座" class="text-slate-800">9座商务车</option><option value="中巴" class="text-slate-800">中巴/大巴</option></select></div>
+                            <div><label class="block text-white/80 text-sm font-medium mb-2">意向路线</label><select name="route" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white focus:border-su-green focus:outline-none transition"><option value="市内半日" class="text-slate-800">苏州市内半日包车</option><option value="市内一日" class="text-slate-800">苏州市内一日包车</option><option value="周庄同里" class="text-slate-800">苏州 → 周庄/同里</option><option value="机场接送" class="text-slate-800">机场接送</option><option value="商务包车" class="text-slate-800">商务包车接待</option><option value="定制" class="text-slate-800">其他/定制路线</option></select></div>
+                            <div><label class="block text-white/80 text-sm font-medium mb-2">备注信息</label><textarea name="note" rows="3" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 focus:border-su-green focus:outline-none transition resize-none" placeholder="如有特殊需求请在此说明..."></textarea></div>
+                            <button type="submit" class="w-full bg-gradient-to-r from-su-green to-su-blue text-white py-4 rounded-xl font-bold text-lg hover:opacity-90 transition btn-glow">
+                                <i class="fas fa-paper-plane mr-2"></i>提交预约
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-3 mb-6 md:mb-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-su-green to-su-blue flex items-center justify-center"><i class="fas fa-car-side text-white"></i></div>
+                    <div><span class="font-serif text-lg font-bold">苏州包车游</span><p class="text-slate-500 text-xs">高端专车服务</p></div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6 text-slate-400 text-sm">
+                    <a href="#home" class="hover:text-su-green transition">首页</a>
+                    <a href="#services" class="hover:text-su-green transition">包车服务</a>
+                    <a href="#vehicles" class="hover:text-su-green transition">车型展示</a>
+                    <a href="#routes" class="hover:text-su-green transition">苏州路线</a>
+                    <a href="#pricing" class="hover:text-su-green transition">价格说明</a>
+                    <a href="#contact" class="hover:text-su-green transition">联系我们</a>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-500 text-sm">
+                <p>&copy; 2024 苏州包车游. All rights reserved. | 高端定制包车服务</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl p-8 max-w-md mx-4 text-center">
+            <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-green-100 flex items-center justify-center"><i class="fas fa-check text-green-500 text-4xl"></i></div>
+            <h3 class="text-2xl font-bold text-slate-800 mb-2">预约成功！</h3>
+            <p class="text-slate-600 mb-6">感谢您的预约，我们的客服人员将在24小时内与您联系确认行程。</p>
+            <button id="closeModal" class="bg-gradient-to-r from-su-green to-su-blue text-white px-8 py-3 rounded-full font-medium hover:opacity-90 transition">知道了</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successModal').classList.add('flex');
+            this.reset();
+        });
+
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('successModal').classList.remove('flex');
+        });
+
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+                this.classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+</html>
